@@ -98,7 +98,7 @@ function tally<T>(items: Iterable<T>, key: (t: T) => string | undefined): [strin
 }
 
 const table = (head: string[], rows: (string | number)[][]) =>
-  [`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.map((c) => String(c).replace(/\|/g, '\\|')).join(' | ')} |`)].join('\n');
+  [`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.map((c) => String(c).replace(/[\\|]/g, '\\$&')).join(' | ')} |`)].join('\n');
 
 const examples = (rows: Row[], n = 4) => rows.slice(0, n).map((r) => `\`${r.id}\``).join(', ') + (rows.length > n ? ` and ${rows.length - n} more` : '');
 
