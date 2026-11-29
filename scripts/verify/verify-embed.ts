@@ -1,12 +1,14 @@
 /**
  * Other sites' frames (src/lib/embed.ts): which frames count as someone else's, the card /play shows in one
- * (OfficialSiteGate), and public/_headers refusing frames everywhere except "/" and /play.
+ * (OfficialSiteGate), and public/_headers refusing frames everywhere except "/" and /play. Also the API's answers
+ * staying out of search results when other sites link to them.
  *
  *   npx tsx scripts/verify/verify-embed.ts
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isForeignEmbed, type EmbedContext } from '../../src/lib/embed';
+import { json } from '../../cloudflare/api/index';
 
 const failures: string[] = [];
 const check = (name: string, ok: boolean, detail = '') => {
@@ -79,6 +81,9 @@ for (const path of ['/about', '/account', '/admin', '/download', '/press', '/sta
 for (const path of ['/', '/play']) {
   const h = headersFor(path);
   check(`${path} leaves frames to the card`, !h.has('content-security-policy') && !h.has('x-frame-options'), JSON.stringify([...h]));
+}
+for (const [what, res] of [['a shared answer', json({ ok: true }, 200, null, 30)], ['an error', json({ ok: false }, 404, 'https://librecorsa.org')]] as const) {
+  check(`the API marks ${what} noindex`, res.headers.get('X-Robots-Tag') === 'noindex');
 }
 check('the framed root page still forwards to /play', readFileSync(join(root, 'src/lib/home/forward-to-game.ts'), 'utf8').includes('var framed=window.self!==window.top'));
 
