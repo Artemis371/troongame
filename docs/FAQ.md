@@ -22,7 +22,7 @@ When I have time. LibreCorsa is a hobby next to my job, so updates come in burst
 
 ### Is librecorsa.com the official site?
 
-No. The only official site is [librecorsa.org](https://librecorsa.org/), and the code lives at [github.com/librecorsa/librecorsa](https://github.com/librecorsa/librecorsa). librecorsa.com and other guide sites using the name are run by other people, not me, and some of them show the game inside their own page with ads around it. Play on librecorsa.org so your laps, settings and garage save, and your wheel and full screen work.
+No. The only official site is [librecorsa.org](https://librecorsa.org/), and the code lives at [github.com/librecorsa/librecorsa](https://github.com/librecorsa/librecorsa). librecorsa.com and other guide sites using the name are run by other people, not me, and some of them show the game inside their own page with ads around it. Play on librecorsa.org so your laps, settings and garage save, and your wheel and full screen work. How others may use the name and logo is in the [trademark policy](../TRADEMARK.md).
 
 ### Is it affiliated with Formula 1, the FIA or any team?
 
