@@ -57,6 +57,8 @@
 </table>
 
 > LibreCorsa is an independent fan project. It is not affiliated with Formula 1, the FIA, any team or any circuit.
+>
+> The only official site is [librecorsa.org](https://librecorsa.org/). librecorsa.com and other sites using the name are not mine.
 
 ---
 
