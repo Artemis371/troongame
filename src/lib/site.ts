@@ -36,3 +36,13 @@ export const AUTHOR_LINKS = [
   { label: "YouTube", href: "https://www.youtube.com/@KhazAlp" },
   { label: "X", href: "https://x.com/alpyalay" },
 ] as const;
+/**
+ * Every account of mine, for search engines only (the schema.org data in the root layout): tying them to the site
+ * tells search which LibreCorsa site is mine. The pages themselves link AUTHOR_LINKS alone
+ */
+export const AUTHOR_PROFILES = [
+  "https://github.com/KhazP",
+  ...AUTHOR_LINKS.map(({ href }) => href),
+  "https://www.tiktok.com/@alpyalay",
+  "https://www.reddit.com/user/qwertyalp1020",
+] as const;
