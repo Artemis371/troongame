@@ -14,6 +14,9 @@ export const SUPPORT_URL = "https://buymeacoffee.com/alpyalayg";
 export const CONTACT_EMAIL = "contact@alpyalay.org";
 /** Porting guides, app IDs and how the physics work (docs-site/, built from docs/) */
 export const DOCS_URL = "https://docs.librecorsa.org";
+/** The docs pages players look for most (docs-site/pages.mjs slugs), linked from the home page */
+export const DOCS_FAQ_URL = `${DOCS_URL}/faq/`;
+export const DOCS_CONTROLS_URL = `${DOCS_URL}/playing/controls/`;
 /** Private vulnerability reports (SECURITY.md, /.well-known/security.txt) */
 export const SECURITY_REPORT_URL = `${REPO_URL}/security/advisories/new`;
 /**
