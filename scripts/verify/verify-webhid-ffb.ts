@@ -1551,7 +1551,7 @@ async function main() {
     ["G29", () => logitech(0xc24f, "G29"), (cmd: readonly number[]) => [...cmd]],
     ["G923 for PlayStation", () => g923ps().joystick, pad16],
   ] as const) {
-    await check(`${name} rev LEDs: lg4ff_set_leds bytes, only changes written, stop() and dispose turn them off`, async () => {
+    await check(`${name} rev LEDs: lg4ff_set_leds bytes, only changes written, stop() and emergency stop turn them off`, async () => {
       const wheel = make();
       const clock = new FakeClock();
       const ffb = new WebHidFfb(fakeHid([wheel]).api, clock.deps);
