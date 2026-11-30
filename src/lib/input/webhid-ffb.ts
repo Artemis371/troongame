@@ -1404,11 +1404,15 @@ const LG4FF_AUTOCENTER_ON_RELEASE = 0xffff;
 const LG4FF_FORCE_FIELD: PidFieldLayout = { bitOffset: 0, bitSize: 8, min: 0, max: 255, signed: false };
 
 /**
- * The output report lg4ff writes: the device's first one, which must carry 7 values (lg4ff_init checks it with
- * hid_validate_values(hid, HID_OUTPUT_REPORT, 0, 0, 7)). Null on an interface without it.
+ * The output report lg4ff writes: the first one of the wheel's joystick collection (Generic Desktop, usage page 0x01),
+ * which must carry 7 values (lg4ff_init checks it with hid_validate_values(hid, HID_OUTPUT_REPORT, 0, 0, 7)). Null on
+ * an interface without it. Only the joystick collection: the browser hands each interface of a wheel as its own device
+ * (on macOS, the G923 for PlayStation shows three, in no fixed order), and another one can carry a long output report
+ * of its own (the G923's 63-byte report 1 on usage page 0xfffd). new-lg4ff drives the G29 and the G923 on their first
+ * interface only (hid-lg.c, lg_probe).
  */
 function lg4ffOutputReport(collections: readonly HidCollectionLike[]): { reportId: number; bytes: number } | null {
-  const first = gatherReports(collections, "outputReports").entries().next();
+  const first = gatherReports(collections.filter((c) => c.usagePage === 0x01), "outputReports").entries().next();
   if (first.done) return null;
   const [reportId, { bits }] = first.value;
   return bits >= 7 * 8 ? { reportId, bytes: Math.ceil(bits / 8) } : null;
