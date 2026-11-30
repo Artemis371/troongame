@@ -1610,7 +1610,35 @@ async function main() {
       }
     }
   });
-  await check("a classic wheel whose only long output report is outside a joystick collection is refused and never opened", async () => {
+  await check("G923 for PlayStation: dispose and emergency stop send force off, the range back to 900° and the full centring spring, padded", async () => {
+    const release = [LG4FF.forceOff, LG4FF.range900, LG4FF.springParamsFull, LG4FF.springOn].map(pad16);
+    {
+      const { joystick } = g923ps();
+      const ffb = new WebHidFfb(fakeHid([joystick]).api, new FakeClock().deps);
+      ffb.setRotationDeg(540);
+      await ffb.connect();
+      joystick.log.length = 0;
+      await ffb.dispose();
+      assert.deepEqual(writes(joystick), release, "dispose");
+      assert.equal(joystick.opened, false);
+    }
+    {
+      const { joystick } = g923ps();
+      const ffb = new WebHidFfb(fakeHid([joystick]).api, new FakeClock().deps);
+      ffb.setRotationDeg(540);
+      await ffb.connect();
+      joystick.log.length = 0;
+      ffb.emergencyStop();
+      assert.deepEqual(writes(joystick), release, "emergency stop: sent at once, without awaiting");
+    }
+  });
+  await check("a G923 for PlayStation in its PlayStation mode (c267) is told only its PC mode takes force feedback", async () => {
+    const dev = logitech(0xc267, "G923 Racing Wheel for PlayStation and PC");
+    const ffb = new WebHidFfb(fakeHid([dev]).api, new FakeClock().deps);
+    assert.equal(await ffb.connect(), null);
+    assert.match(ffb.status.message ?? "", /G923 for PlayStation \(PC mode\)/);
+  });
+  await check("a classic wheel whose only long output report is outside a Generic Desktop collection is refused and never opened", async () => {
     const { trueforce } = g923ps();
     const ffb = new WebHidFfb(fakeHid([trueforce]).api, new FakeClock().deps);
     assert.equal(await ffb.connect(), null);

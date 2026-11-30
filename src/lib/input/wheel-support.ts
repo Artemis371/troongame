@@ -39,7 +39,7 @@ export const LOGITECH_CLASSIC_WHEELS: readonly LogitechClassicModel[] = [
   { productId: 0xc29b, name: "G27", revLeds: true },
   { productId: 0xc29a, name: "Driving Force GT" },
   { productId: 0xc24f, name: "G29", revLeds: true },
-  { productId: 0xc266, name: "G923 for PlayStation" },
+  { productId: 0xc266, name: "G923 for PlayStation (PC mode)" },
 ];
 export const LG4FF_MIN_RANGE_DEG = 40;
 export const LG4FF_MAX_RANGE_DEG = 900;
@@ -86,7 +86,7 @@ export function logitechHidppModel(vendorId: number, productId: number): Logitec
 const nameList = (names: readonly string[]) =>
   names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : (names[0] ?? "");
 
-/** "G25, G27, Driving Force GT and G29": the listed wheels, for copy */
+/** "G25, G27, Driving Force GT, G29 and G923 for PlayStation (PC mode)": the listed wheels, for copy */
 export const LOGITECH_CLASSIC_NAMES = nameList(LOGITECH_CLASSIC_WHEELS.map((m) => m.name));
 /** "G920 and G923 for Xbox" */
 export const LOGITECH_HIDPP_NAMES = nameList(LOGITECH_HIDPP_WHEELS.map((m) => m.name));
