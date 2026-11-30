@@ -131,11 +131,11 @@ export interface WheelSettings {
   steerLockPerCar: Partial<Record<string, number>>;
   /**
    * Experimental: force feedback straight from the browser over WebHID, no bridge. Drives HID PID bases, and the
-   * Logitech G25 / G27 / G29 / Driving Force GT with the classic Logitech commands (webhid-ffb.ts). Other Logitech
-   * wheels start on the bridge (see autoConfigureWheel), since WebHID cannot drive them
+   * Logitech G25 / G27 / G29 / Driving Force GT / G923 for PlayStation (PC mode) with the classic Logitech commands
+   * (webhid-ffb.ts). Other Logitech wheels start on the bridge (see autoConfigureWheel), since WebHID cannot drive them
    */
   hidFfb: boolean;
-  /** Rev lights on the rim (Logitech G27 / G29 over WebHID force feedback), from the car's shift-light range */
+  /** Rev lights on the rim (Logitech G27 / G29 / G923 for PlayStation over WebHID force feedback), from the car's shift-light range */
   revLeds: boolean;
   /** Stream telemetry over UDP through the bridge (SimHub, bass shakers, dashboards) */
   telemetryOut: boolean;
@@ -773,7 +773,8 @@ export function autoConfigureWheel(pads: readonly PadLike[], current: WheelSetti
       ? "belt_gear"
       : "direct_drive";
   const rest = wheelPad.axes[0] ?? 0;
-  // WebHID unless it is a wheel WebHID refuses (unlisted Logitech like PS G923 / G PRO, or a bridge-only Thrustmaster:
+  // WebHID unless it is a wheel WebHID refuses (unlisted Logitech like the G PRO or a G923 for PlayStation still in its
+  // PlayStation mode, c267, or a bridge-only Thrustmaster:
   // the T500RS or a start-up id): those start on the local bridge. The T150 and TMX start on WebHID (#144)
   const bridgeOnlyLogitech = LOGITECH_ID.test(wheelPad.id) && !isLogitechClassicPad(wheelPad.id) && !isLogitechHidppPad(wheelPad.id);
   const bridgeOnlyThrustmaster = isThrustmasterBridgeOnlyPad(wheelPad.id) || /\bt500(?:rs)?\b/i.test(wheelPad.id);

@@ -149,7 +149,7 @@ Open **Settings > Force feedback** and follow these steps:
 - **Effects (Advanced):** Configure **Damping**, **Kerb vibration**, **ABS vibration**, **Slip vibration**, and **Shift warning**. Slip vibration and shift warning are only available over the direct browser WebHID connection.
 - **Fine tuning (Advanced):** Adjust **Force curve**, **Minimum force**, **Smoothing**, **Downforce compensation**, and **Collision protection**. Hardware **Friction** and **Inertia** sliders appear automatically if your wheel base supports running them on-device.
 - **Per-car strength:** HUD layouts that include a Force feedback meter show **In range** or **Clipping** as you drive, and offer a one-click gain adjustment if a car consistently clips or feels too light. Saved per-car multipliers are listed in the **Forces** card, where **Clear** removes individual overrides.
-- **Connection (Advanced):** Toggle **Browser connection** and configure **Rev lights** (supported on Logitech G27 and G29). Turning off **Browser connection**, or using a wheel the browser cannot drive, automatically falls back to the local Windows bridge.
+- **Connection (Advanced):** Toggle **Browser connection** and configure **Rev lights** (supported on Logitech G27, G29 and G923 for PlayStation). Turning off **Browser connection**, or using a wheel the browser cannot drive, automatically falls back to the local Windows bridge.
 
 ## Supported wheels
 
@@ -161,9 +161,9 @@ Only the **MOZA R9 V2 with the KS rim** has been physically tested by the mainta
 | Other MOZA, Simucube 2, VRS, OpenFFBoard, and other HID PID bases | Expected | Expected |
 | Simagic, Cammus, Asetek, Fanatec DD (PC mode), Thrustmaster DD | Unknown | Expected |
 | PXN V99 | Unknown | Expected |
-| Logitech G25, G27, Driving Force GT, G29 | Expected | Expected |
+| Logitech G25, G27, Driving Force GT, G29, G923 for PlayStation (in PC mode) | Expected | Expected |
 | Logitech G920, G923 for Xbox (in PC mode) | Expected | Expected |
-| Logitech G923 for PlayStation, G PRO, Driving Force Pro | No | Expected |
+| Logitech G PRO, Driving Force Pro | No | Expected |
 | Thrustmaster T300RS, T-GT II, T248, TX, TS-XW, TS-PC | Unknown | Expected |
 | Thrustmaster T150, TMX (HID PID, where Chrome on Windows shows it) | Unknown | Expected |
 | Thrustmaster T500RS | No | Expected |
