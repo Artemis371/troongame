@@ -28,7 +28,7 @@ async function main() {
   // Cars
   const missingCars = CARS.filter((c) => !carsHtml.includes(`id="${c.id}"`) || !carsHtml.includes(linkTo(`car=${encodeURIComponent(c.id)}`)));
   check('every listed car has its entry and a link into the game', missingCars.length === 0, missingCars.map((c) => c.id).join(', '));
-  const listedCars = new Set(CARS.map((c) => c.id));
+  const listedCars = new Set<string>(CARS.map((c) => c.id));
   const leakedCars = [...BUILT_IN_CAR_IDS].filter((id) => !listedCars.has(id) && carsHtml.includes(`car=${encodeURIComponent(id)}"`));
   check('no preview or unlisted car is on /cars', leakedCars.length === 0, leakedCars.join(', '));
   check('every car names whose model it is', (carsHtml.match(/Model: /g) ?? []).length === CARS.length);
